@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTF-G1 — Hunt for hidden codes in a fake company site</title>
+  <meta name="description" content="CTF-G1 is a static Capture The Flag challenge: explore seven DeepSolutions pages, find ten valid codes among traps, and derive the final password.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/CTF-G1/">
+  <meta property="og:title" content="CTF-G1">
+  <meta property="og:description" content="CTF-G1 is a static Capture The Flag challenge: explore seven DeepSolutions pages, find ten valid codes among traps, and derive the final password.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/CTF-G1/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">CTF-G1</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Static HTML · CSS · JavaScript</p>
+          <h1 id="content" tabindex="-1">CTF-G1</h1>
+          <p class="tagline">A browser-based Capture The Flag built as a fake company website. Hunt for codes in the source, not on the surface.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>GitHub Pages</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/CTF-G1">View on GitHub</a>
+            <a class="btn btn-live" href="app/">Live Preview</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="18" y="18" width="124" height="124" stroke="#e10600" stroke-width="3"/>
+            <path d="M40 52h80M40 80h56M40 108h68" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="118" cy="80" r="10" stroke="#e10600" stroke-width="3"/>
+            <path d="M112 80h12M118 74v12" stroke="#e10600" stroke-width="2"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Pages</dt>
+              <dd>7 DeepSolutions HTML files</dd>
+            </div>
+            <div>
+              <dt>Codes</dt>
+              <dd>10 valid targets among traps</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>DevTools, view-source, console</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>CTF-G1 is a Capture The Flag challenge packaged as a static marketing site for a fictional company named DeepSolutions. Players move through the pages, read the clues, and dig into HTML, CSS, comments, attributes, and small scripts to find hidden codes.</p>
+          <p>The README sets the goal at <strong>10 secret codes</strong>. Fake codes appear without matching clues, so players have to cross-check what they find. Valid codes are then combined to derive a <strong>final password</strong> for the last stage described in the README.</p>
+          <p>There is no backend and no package manager. The playable site is plain files under <code>docs/app/</code> (the same files also remain at the repository root).</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Seven linked pages</h3>
+            <p>Home, About, Services, Portfolio, Team, Blog, and Contact share one nav. Relative links stay as <code>index.html</code>, <code>about.html</code>, and the rest, so the copy under <code>app/</code> keeps working.</p>
+          </article>
+          <article class="card">
+            <h3>Codes in the structure</h3>
+            <p>Clues sit in markup and styles, not only in visible copy. The README points players at DevTools, view-source, and the console rather than at automated scanners.</p>
+          </article>
+          <article class="card">
+            <h3>Traps on purpose</h3>
+            <p>Numbers and strings that look like codes can be decoys. Only finds that match the given clues count toward the set of ten.</p>
+          </article>
+          <article class="card">
+            <h3>Shared stylesheet</h3>
+            <p>Layout and theme live in <code>style/style.css</code>, with photos under <code>style/images/</code>. Home also loads the Liter font from Google Fonts.</p>
+          </article>
+          <article class="card">
+            <h3>Small page scripts</h3>
+            <p>About toggles FAQ answers. Services opens accordion panels. Contact runs a short <code>myFunction</code> on the submit button. None of that needs a server.</p>
+          </article>
+          <article class="card">
+            <h3>Rules in the README</h3>
+            <p>No brute-forcing, no answer sharing, and browser-based tools only. A laptop or PC is recommended.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>Use it anywhere you want a short, self-contained web CTF that runs from static hosting or a local folder. It fits classrooms, club nights, and self-study when the brief is “inspect the page,” not “exploit a live server.”</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>Practice for DevTools</h3>
+            <p>Players get used to Elements, page source, and the console while chasing clues that are already in the files.</p>
+          </article>
+          <article class="card">
+            <h3>Demo site with a twist</h3>
+            <p>The DeepSolutions branding looks like a normal company site. The challenge work sits underneath that surface.</p>
+          </article>
+          <article class="card">
+            <h3>Offline or Pages</h3>
+            <p>Open the HTML files from disk, or host the folder on GitHub Pages. No API keys and no database.</p>
+          </article>
+          <article class="card">
+            <h3>Solo or timed sessions</h3>
+            <p>The README goals are fixed: find the ten codes, skip traps, derive the password, reach the final stage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>A current desktop browser with DevTools (<code>Ctrl</code> + <code>Shift</code> + <code>I</code> / <code>F12</code>, or page source with <code>Ctrl</code> + <code>U</code>).</li>
+            <li>Git, if you want a local clone. You can also download the repository ZIP from GitHub.</li>
+            <li>No Node, Python, or other runtime is required to play. The site is static HTML, CSS, and inline scripts.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-clone" aria-label="Copy clone commands">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-clone">git clone https://github.com/Siddhubn/CTF-G1.git
+cd CTF-G1</code></pre>
+        </div>
+        <p>The README does not list a local server command. Open the challenge entry file in your browser (double-click it, or use your OS “open with browser” action) from the folder you want to play:</p>
+        <ul class="route-list">
+          <li><code>docs/app/index.html</code> — copy used by this showcase’s Live Preview</li>
+          <li><code>index.html</code> at the repository root — same DeepSolutions site, left in place</li>
+        </ul>
+        <p>From there, follow the in-page nav to <code>about.html</code>, <code>services.html</code>, <code>portfolio.html</code>, <code>team.html</code>, <code>blog.html</code>, and <code>contact.html</code>.</p>
+        <p>The hosted challenge URL, once Pages serves this <code>docs/</code> folder, is <code>https://siddhubn.github.io/CTF-G1/app/</code>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>HTML</strong>
+            <p>Seven pages: <code>index.html</code>, <code>about.html</code>, <code>services.html</code>, <code>portfolio.html</code>, <code>team.html</code>, <code>blog.html</code>, <code>contact.html</code>.</p>
+          </li>
+          <li>
+            <strong>CSS</strong>
+            <p>Shared sheet at <code>style/style.css</code>. Imports Montserrat, Roboto Condensed, and Bitter from Google Fonts. Home also links Liter.</p>
+          </li>
+          <li>
+            <strong>Images</strong>
+            <p>JPEG and JPG assets under <code>style/images/</code>, including the fixed header background <code>header.jpeg</code>.</p>
+          </li>
+          <li>
+            <strong>Inline JavaScript</strong>
+            <p>FAQ toggles on About, accordion handlers on Services, and <code>myFunction</code> on the Contact submit control.</p>
+          </li>
+          <li>
+            <strong>GitHub Pages</strong>
+            <p>Documented live URL <code>https://siddhubn.github.io/CTF-G1/</code>. This showcase and the <code>app/</code> challenge copy live under <code>docs/</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already implied by the files and the README, not a new product plan.</p>
+        </div>
+        <ol class="steps">
+          <li>Point GitHub Pages at <code>main</code> + <code>/docs</code> so this showcase is the landing page. The repo currently builds Pages from <code>main</code> + <code>/</code>, which still serves the root DeepSolutions files first.</li>
+          <li>Update the README “Wanna Try out the Game” link to <code>https://siddhubn.github.io/CTF-G1/app/</code> once Pages serves from <code>docs/</code>, or keep a single entry URL and make the root redirect clear.</li>
+          <li>Add the final login page the README describes after the password step. The seven DeepSolutions HTML files do not include a dedicated login document by name.</li>
+          <li>Give the Contact form a real <code>action</code> (or drop the submit affordance). Today the button only runs <code>myFunction</code> and the form has no destination.</li>
+          <li>Replace or vendor the remote wavy background URL on the home hero in <code>index.html</code> / CSS so the page does not depend on that third-party image host.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>

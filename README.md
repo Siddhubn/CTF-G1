@@ -1,5 +1,7 @@
 # CTF-G1
 
+**Live site:** https://siddhubn.github.io/CTF-G1/
+
 **CTF-G1** is a Capture The Flag (CTF) challenge designed to test players' problem-solving, web exploitation, and code-hunting skills. The event revolves around finding **10 secret codes** hidden across different webpages, using clues provided throughout the challenge.
 
 ## 📌 Overview
